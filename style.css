@@ -1,21 +1,319 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    text-align: center;
-    background: #f4fff0;
-    padding: 30px;
+    font-family: 'Georgia', serif;
+    overflow: hidden;
 }
 
-h1 {
-    color: #2e7d32;
+/* ── World ── */
+
+#world {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-image: url("assets/background.png");
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
 }
 
-#eventMessage {
-    font-size: 24px;
-    margin: 20px;
+/* ── Garden canvas ── */
+
+#garden {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
 }
 
-#field {
+/* ── Butterfly ── */
+
+.butterfly {
+    position: absolute;
     font-size: 40px;
-    line-height: 2;
-    margin-top: 30px;
+    line-height: 1;
+    cursor: pointer;
+    transform: scale(0);
+    animation: popIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.25));
+    transition: transform 0.15s ease, filter 0.15s ease;
+    user-select: none;
+}
+
+.butterfly:hover {
+    transform: scale(1.25) !important;
+    filter: drop-shadow(0 0 10px rgba(255, 200, 255, 0.9));
+}
+
+.butterfly.flutter {
+    animation: popIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+        flutter 3.5s ease-in-out 0.9s infinite;
+}
+
+.butterfly.new-butterfly {
+    animation: popGlow 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ── Cards (shared) ── */
+
+.card {
+    position: absolute;
+    top: 18px;
+    background: rgba(255, 252, 235, 0.93);
+    border-radius: 16px;
+    padding: 14px 20px;
+    border: 1.5px solid rgba(160, 130, 70, 0.3);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+    z-index: 10;
+    width: 172px;
+    text-align: center;
+}
+
+#visitCard {
+    left: 18px;
+}
+
+#butterflyCard {
+    right: 18px;
+}
+
+.card-label {
+    font-size: 13px;
+    color: #7a5c2e;
+    font-style: italic;
+    margin-bottom: 6px;
+}
+
+.card-number {
+    font-size: 44px;
+    font-weight: bold;
+    color: #2d5a1b;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.card-sub {
+    font-size: 12px;
+    color: #8a6a3a;
+    font-style: italic;
+}
+
+/* ── Header ── */
+
+#header {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 10;
+    padding-top: 14px;
+    white-space: nowrap;
+}
+
+#header h1 {
+    font-size: 50px;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 60, 0, 0.55), 0 0 28px rgba(255, 255, 255, 0.25);
+    letter-spacing: 1px;
+    line-height: 1;
+}
+
+#header p {
+    font-size: 15px;
+    color: #ffffff;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+    font-style: italic;
+    margin-top: 5px;
+}
+
+/* ── Event Banner ── */
+
+#eventBanner {
+    position: absolute;
+    bottom: 42px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 252, 235, 0.93);
+    border-radius: 20px;
+    padding: 16px 36px;
+    text-align: center;
+    border: 1.5px solid rgba(160, 130, 70, 0.3);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.16);
+    z-index: 10;
+    width: 420px;
+    animation: bannerIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+#eventSub {
+    font-size: 13px;
+    color: #7a6030;
+    font-style: italic;
+    margin-bottom: 6px;
+}
+
+#eventMain {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1a4a0a;
+    line-height: 1.35;
+}
+
+/* ── Quote Overlay ── */
+
+#quoteOverlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.38);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+}
+
+#quoteOverlay.active {
+    display: flex;
+}
+
+#quoteCard {
+    background: rgba(255, 252, 235, 0.97);
+    border-radius: 24px;
+    padding: 36px 40px 28px;
+    border: 1.5px solid rgba(160, 130, 70, 0.35);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.28);
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    animation: quoteIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+#quoteEmoji {
+    font-size: 52px;
+    margin-bottom: 16px;
+    animation: flutter 3s ease-in-out infinite;
+}
+
+#quoteText {
+    font-size: 20px;
+    color: #2a1a0a;
+    font-style: italic;
+    line-height: 1.65;
+    margin-bottom: 14px;
+}
+
+#quoteAuthor {
+    font-size: 14px;
+    color: #7a5c2e;
+    margin-bottom: 22px;
+    font-style: italic;
+}
+
+#quoteClose {
+    background: none;
+    border: 1.5px solid rgba(160, 130, 70, 0.45);
+    border-radius: 20px;
+    padding: 7px 22px;
+    font-family: 'Georgia', serif;
+    font-size: 13px;
+    color: #5a4020;
+    cursor: pointer;
+    font-style: italic;
+    transition: background 0.15s;
+}
+
+#quoteClose:hover {
+    background: rgba(160, 130, 70, 0.12);
+}
+
+/* ── Animations ── */
+
+@keyframes popIn {
+    0% {
+        transform: scale(0) rotate(-10deg);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.2) rotate(4deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes popGlow {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+        filter: drop-shadow(0 0 0px gold);
+    }
+
+    45% {
+        transform: scale(1.45);
+        opacity: 1;
+        filter: drop-shadow(0 0 16px gold);
+    }
+
+    75% {
+        transform: scale(0.95);
+        filter: drop-shadow(0 0 6px gold);
+    }
+
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.25));
+    }
+}
+
+@keyframes flutter {
+
+    0%,
+    100% {
+        transform: translateY(0px) translateX(0px);
+    }
+
+    25% {
+        transform: translateY(-9px) translateX(5px);
+    }
+
+    50% {
+        transform: translateY(-5px) translateX(-3px);
+    }
+
+    75% {
+        transform: translateY(-11px) translateX(4px);
+    }
+}
+
+@keyframes bannerIn {
+    0% {
+        transform: translateX(-50%) scale(0.85);
+        opacity: 0;
+    }
+
+    70% {
+        transform: translateX(-50%) scale(1.02);
+    }
+
+    100% {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes quoteIn {
+    0% {
+        transform: scale(0.8) translateY(20px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
 }

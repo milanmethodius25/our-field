@@ -1,21 +1,58 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <title>Our Field 🌱</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Field 🌾</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <h1>🌾 Our Field</h1>
+    <div id="world">
 
-    <div id="eventMessage"></div>
+        <div id="garden"></div>
 
-    <div id="field"></div>
+        <!-- Top left: visit counter -->
+        <div class="card" id="visitCard">
+            <div class="card-label">🗓️ Total Visits</div>
+            <div class="card-number" id="visitCount">0</div>
+            <div class="card-sub">Thank you for being here! 💗</div>
+        </div>
+
+        <!-- Top center: title -->
+        <div id="header">
+            <h1>🌿 Our Field 🌿</h1>
+            <p>Every visit makes this place more beautiful. 💗</p>
+        </div>
+
+        <!-- Top right: butterfly counter -->
+        <div class="card" id="butterflyCard">
+            <div class="card-label">🦋 Butterflies</div>
+            <div class="card-number" id="butterflyCount">0</div>
+            <div class="card-sub">Tap one to feel the love!</div>
+        </div>
+
+        <!-- Center bottom: arrival banner -->
+        <div id="eventBanner">
+            <div id="eventSub"></div>
+            <div id="eventMain"></div>
+        </div>
+
+        <!-- Quote popup -->
+        <div id="quoteOverlay" onclick="closeQuote()">
+            <div id="quoteCard" onclick="event.stopPropagation()">
+                <div id="quoteEmoji">🦋</div>
+                <div id="quoteText"></div>
+                <div id="quoteAuthor"></div>
+                <button id="quoteClose" onclick="closeQuote()">close ✕</button>
+            </div>
+        </div>
+
+    </div>
 
     <script src="script.js"></script>
-
 </body>
 
 </html>
