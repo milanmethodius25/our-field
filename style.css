@@ -1,0 +1,21 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f4fff0;
+    padding: 30px;
+}
+
+h1 {
+    color: #2e7d32;
+}
+
+#eventMessage {
+    font-size: 24px;
+    margin: 20px;
+}
+
+#field {
+    font-size: 40px;
+    line-height: 2;
+    margin-top: 30px;
+}
